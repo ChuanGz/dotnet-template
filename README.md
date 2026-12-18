@@ -121,3 +121,8 @@ The template release is validated independently from optional end-to-end infrast
 ## License
 
 Licensed under the MIT License. See [LICENSE](LICENSE).
+
+## Quality Gates & Related Templates
+
+- Includes security, persistence, testing, observability, and delivery guardrails in `config/` and `.github/`.
+- Frontend counterpart: [React Template](https://github.com/ChuanGz/react-template).
