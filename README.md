@@ -34,7 +34,7 @@ The maintained [template option reference](docs/reference/template-options.md) d
 
 ## Usage
 
-Install the local template, then generate only the capabilities the service needs:
+Use the .NET 10 SDK to install the local template and generate a service:
 
 ```bash
 dotnet new install ./template/content
@@ -115,7 +115,7 @@ The foundation stage is complete when:
 The template release is validated independently from optional end-to-end infrastructure reference implementations:
 
 - M6: representative messaging, reliability, jobs, and cache combinations are generation- and build-tested. Real RabbitMQ, Azure Service Bus, Kafka, outbox-delivery, and Hangfire infrastructure samples are optional extensions.
-- M7: CI now builds and runs .NET 8 and .NET 10 containers, probes liveness with OpenTelemetry enabled, verifies Swagger is closed in Production, and gates CodeQL and Trivy findings.
+- M7: CI now builds and runs .NET 10 containers, probes liveness with OpenTelemetry enabled, verifies Swagger is closed in Production, and gates CodeQL and Trivy findings.
 - M8: generated-service and container smoke tests are automated; external link checks remain CI-owned.
 
 ## License

@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Thi
 
 ## [Unreleased]
 
+### Changed
+
+- Target .NET 10 LTS for generated services, the option model, CI, and containers. Updated the generated NuGet dependencies.
+
+### Removed
+
+- Contract `0.3.0` removes `net8.0` from `--dotnet-version`. Contract `0.2.0` was the last to accept it.
+- Accelerated removal because [.NET 8 support ended on November 10, 2026](https://dotnet.microsoft.com/en-us/platform/support/policy). Existing services can follow the [.NET 10 migration steps](docs/governance/migration-strategy.md#migrate-from-net-8-to-net-10).
+
 ### Added
 
 - Centralized generated-project dependency versions in `Directory.Packages.props`.

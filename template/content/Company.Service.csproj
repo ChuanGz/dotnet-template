@@ -4,6 +4,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <ApiStyle>ApiStyleToken</ApiStyle>
     <OpenApiEnabled>OpenApiToken</OpenApiEnabled>
     <AuthenticationMode>AuthModeToken</AuthenticationMode>
     <AuthorizationMode>AuthorizationModeToken</AuthorizationMode>
@@ -18,27 +19,21 @@
     <Observability>ObservabilityToken</Observability>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Asp.Versioning.Http" Condition="'$(ApiVersioningEnabled)' == 'true'" />
-    <PackageReference Include="Asp.Versioning.Mvc" Condition="'$(ApiVersioningEnabled)' == 'true'" />
-    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Condition="'$(TargetFramework)' == 'net8.0' and '$(AuthenticationMode)' != 'none'" />
-    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Condition="'$(TargetFramework)' == 'net10.0' and '$(AuthenticationMode)' != 'none'" />
+    <PackageReference Include="Asp.Versioning.Http" Condition="'$(ApiVersioningEnabled)' == 'true' and '$(ApiStyle)' != 'none'" />
+    <PackageReference Include="Asp.Versioning.Mvc" Condition="'$(ApiVersioningEnabled)' == 'true' and '$(ApiStyle)' == 'controllers'" />
+    <PackageReference Include="Asp.Versioning.Mvc.ApiExplorer" Condition="'$(ApiVersioningEnabled)' == 'true' and '$(OpenApiEnabled)' == 'true' and '$(ApiStyle)' != 'none'" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Condition="'$(AuthenticationMode)' != 'none'" />
     <PackageReference Include="Swashbuckle.AspNetCore" Condition="'$(OpenApiEnabled)' == 'true'" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore" Condition="'$(TargetFramework)' == 'net8.0' and '$(DataProvider)' == 'efcore' and '$(DatabaseProvider)' != 'none'" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Condition="'$(TargetFramework)' == 'net8.0' and '$(DataProvider)' == 'efcore' and '$(DatabaseProvider)' != 'none'" PrivateAssets="all" />
-    <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" Condition="'$(TargetFramework)' == 'net8.0' and '$(DataProvider)' == 'efcore' and '$(DatabaseProvider)' != 'none'" />
-    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Condition="'$(TargetFramework)' == 'net8.0' and '$(DatabaseProvider)' == 'postgresql'" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Condition="'$(TargetFramework)' == 'net8.0' and '$(DatabaseProvider)' == 'sqlserver'" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Condition="'$(TargetFramework)' == 'net8.0' and '$(DatabaseProvider)' == 'sqlite'" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore" Condition="'$(TargetFramework)' == 'net10.0' and '$(DataProvider)' == 'efcore' and '$(DatabaseProvider)' != 'none'" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Condition="'$(TargetFramework)' == 'net10.0' and '$(DataProvider)' == 'efcore' and '$(DatabaseProvider)' != 'none'" PrivateAssets="all" />
-    <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" Condition="'$(TargetFramework)' == 'net10.0' and '$(DataProvider)' == 'efcore' and '$(DatabaseProvider)' != 'none'" />
-    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Condition="'$(TargetFramework)' == 'net10.0' and '$(DatabaseProvider)' == 'postgresql'" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Condition="'$(TargetFramework)' == 'net10.0' and '$(DatabaseProvider)' == 'sqlserver'" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Condition="'$(TargetFramework)' == 'net10.0' and '$(DatabaseProvider)' == 'sqlite'" />
-    <PackageReference Include="Microsoft.Extensions.Http.Resilience" Condition="'$(TargetFramework)' == 'net8.0' and ('$(Integration)' == 'http' or '$(Integration)' == 'hybrid')" />
-    <PackageReference Include="Microsoft.Extensions.Http.Resilience" Condition="'$(TargetFramework)' == 'net10.0' and ('$(Integration)' == 'http' or '$(Integration)' == 'hybrid')" />
-    <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Condition="'$(TargetFramework)' == 'net8.0' and '$(CacheProvider)' == 'redis'" />
-    <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Condition="'$(TargetFramework)' == 'net10.0' and '$(CacheProvider)' == 'redis'" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Condition="'$(DataProvider)' == 'efcore' and '$(DatabaseProvider)' != 'none'" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Condition="'$(DataProvider)' == 'efcore' and '$(DatabaseProvider)' != 'none'" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" Condition="'$(DataProvider)' == 'efcore' and '$(DatabaseProvider)' != 'none'" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Condition="'$(DatabaseProvider)' == 'postgresql'" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Condition="'$(DatabaseProvider)' == 'sqlserver'" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Condition="'$(DatabaseProvider)' == 'sqlite'" />
+    <!--#if (HasHttpIntegration) -->
+    <PackageReference Include="Microsoft.Extensions.Http.Resilience" />
+    <!--#endif -->
+    <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Condition="'$(CacheProvider)' == 'redis'" />
     <PackageReference Include="OpenTelemetry.Extensions.Hosting" Condition="'$(Observability)' == 'opentelemetry'" />
     <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Condition="'$(Observability)' == 'opentelemetry'" />
     <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Condition="'$(Observability)' == 'opentelemetry'" />

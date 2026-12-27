@@ -61,17 +61,29 @@ builder.Services.AddServicePersistence(builder.Configuration);
 #endif
 #if (HasApiVersioning)
 builder.Services.AddApiVersioning(options =>
-{
-    options.DefaultApiVersion = new ApiVersion(1, 0);
-    options.AssumeDefaultVersionWhenUnspecified = true;
-    options.ReportApiVersions = true;
-});
+    {
+        options.ApiVersionReader = new UrlSegmentApiVersionReader();
+        options.ReportApiVersions = true;
+    })
+#if (Controllers)
+    .AddMvc()
+#endif
+#if (OpenApi)
+    .AddApiExplorer(options =>
+    {
+        options.GroupNameFormat = "'v'VVV";
+        options.SubstituteApiVersionInUrl = true;
+    })
+#endif
+    ;
 #endif
 #if (Controllers)
 builder.Services.AddControllers();
 #endif
 #if (OpenApi)
+#if (!HasApiVersioning)
 builder.Services.AddEndpointsApiExplorer();
+#endif
 builder.Services.AddSwaggerGen();
 #endif
 #if (HasAuthentication)

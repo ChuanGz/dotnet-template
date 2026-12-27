@@ -30,7 +30,7 @@ PY
 for provider in postgresql sqlserver sqlite; do
   output="$work/$provider"
   dotnet new dotnet-service --debug:custom-hive "$hive" -n "Generated.${provider}" -o "$output" \
-    --dotnet-version net8.0 --api-style none --authentication none --authorization none --openapi false \
+    --dotnet-version net10.0 --api-style none --authentication none --authorization none --openapi false \
     --data-provider efcore --database-provider "$provider" >/dev/null
   dotnet build "$output/Generated.${provider}.csproj" --configuration Release --nologo >/dev/null
   test -f "$output/Persistence/ServiceDbContext.cs"
@@ -38,7 +38,7 @@ done
 
 none="$work/none"
 dotnet new dotnet-service --debug:custom-hive "$hive" -n Generated.None -o "$none" \
-  --dotnet-version net8.0 --api-style none --authentication none --authorization none --openapi false \
+  --dotnet-version net10.0 --api-style none --authentication none --authorization none --openapi false \
   --data-provider none --database-provider none >/dev/null
 dotnet build "$none/Generated.None.csproj" --configuration Release --nologo >/dev/null
 test ! -d "$none/Persistence"
@@ -49,7 +49,7 @@ fi
 
 sqlite="$work/sqlite-runtime"
 dotnet new dotnet-service --debug:custom-hive "$hive" -n Generated.SqliteRuntime -o "$sqlite" \
-  --dotnet-version net8.0 --api-style minimal --authentication none --authorization none --openapi false \
+  --dotnet-version net10.0 --api-style minimal --authentication none --authorization none --openapi false \
   --data-provider efcore --database-provider sqlite >/dev/null
 dotnet build "$sqlite/Generated.SqliteRuntime.csproj" --configuration Release --nologo >/dev/null
 port=$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1]); s.close()')

@@ -8,7 +8,7 @@
 
 | Group | Option | Values | Default | Generated effect |
 |---|---|---|---|---|
-| Runtime | `--dotnet-version` | `net8.0`, `net10.0` | `net10.0` | Select target framework |
+| Runtime | `--dotnet-version` | `net10.0` | `net10.0` | Select target framework |
 | Structure | `--project-structure` | `simple`, `layered`, `modular` | `layered` | Select project boundaries |
 | API | `--api-style` | `controllers`, `minimal`, `none` | `controllers` | Select HTTP entry point |
 | API | `--api-versioning` | `true`, `false` | `true` | Include API versioning |

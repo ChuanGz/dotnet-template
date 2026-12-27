@@ -41,6 +41,19 @@ Automation may assist mechanical changes, but it must support dry-run behavior, 
 - Before `1.0.0`, breaking changes remain possible but still require explicit impact, migration, and changelog evidence.
 - Security or unsupported-runtime remediation may accelerate change; the release must document why normal compatibility cannot be preserved.
 
+## Migrate from .NET 8 to .NET 10
+
+[Issue #4](https://github.com/ChuanGz/dotnet-template/issues/4) tracks the accelerated retirement of `net8.0` in contract `0.3.0`. Keeping it as an option would let teams generate new services on a runtime that no longer receives security fixes. Contract `0.2.0` was the last to accept it. New projects should use the default `net10.0` or pass `--dotnet-version net10.0`.
+
+For an existing `net8.0` service, make the upgrade on a branch:
+
+1. Install the .NET 10 SDK in development and CI. Update any `global.json` SDK pin and retarget the service and its tests to `net10.0`.
+2. Generate a temporary template project with the same capabilities, then apply the relevant package and source changes to your service. Review the ASP.NET Core and EF Core upgrades for application-specific changes.
+3. Update the deployment runtime to .NET 10. For Docker, use the .NET 10 SDK and ASP.NET runtime images from the generated Dockerfile.
+4. Restore, build, run the service tests, and scan transitive dependencies. Smoke-test liveness and any enabled database readiness checks in a staging environment before rollout.
+
+Keep the previous deployment available during rollout so you can roll back if validation fails. Resume the upgrade after fixing the issue because the previous .NET 8 runtime is out of support.
+
 ## Acceptance evidence
 
 - A project can identify its originating contract and resolved options.
