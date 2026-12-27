@@ -1,8 +1,8 @@
 {
-  "contractVersion": "0.2.0",
+  "contractVersion": "0.3.0",
   "templateShortName": "dotnet-service",
   "options": [
-    { "name": "dotnet-version", "default": "net10.0", "values": ["net8.0", "net10.0"] },
+    { "name": "dotnet-version", "default": "net10.0", "values": ["net10.0"] },
     { "name": "project-structure", "default": "layered", "values": ["simple", "layered", "modular"] },
     { "name": "api-style", "default": "controllers", "values": ["controllers", "minimal", "none"] },
     { "name": "api-versioning", "default": "true", "values": ["true", "false"] },

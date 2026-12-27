@@ -28,7 +28,7 @@ This distinction is a release gate. Generation and compilation are not substitut
 
 - Every documented option is accepted by the template engine, produces deterministic isolated output, and has behavioral evidence appropriate to the capability.
 - RabbitMQ, Azure Service Bus, Kafka, outbox, inbox-outbox, and Hangfire tests exercise real infrastructure or an officially supported emulator.
-- .NET 8 and .NET 10 generated projects restore, format, build, test, and run in their matching containers.
+- .NET 10 generated projects restore, format, build, test, and run in .NET 10 containers.
 - CI fails on vulnerable dependencies, high or critical filesystem findings, CodeQL findings, container startup failure, health failure, or telemetry export failure.
 - Swagger is closed in Production by default and can be enabled explicitly.
 - Documentation, option metadata, generated README content, and implementation describe the same architecture.

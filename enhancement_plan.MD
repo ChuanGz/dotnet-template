@@ -27,7 +27,7 @@ explicitly labeled as consumer-owned validation.
 ### E2 — Publish and test the installable artifact
 
 - Produce a versioned template package through a reproducible release workflow.
-- Install the package on clean .NET 8 and .NET 10 environments.
+- Install the package on clean .NET 10 environments.
 - Generate default minimal, PostgreSQL API, and maximal supported projects.
 - Build, test, run, and probe health for each generated project.
 
@@ -57,7 +57,7 @@ the migration/deprecation documentation reflects observed friction.
 
 | Measure | Target |
 |---|---|
-| Clean-runtime package installations | .NET 8 and .NET 10 |
+| Clean-runtime package installations | .NET 10 |
 | Released-artifact generation profiles | 3 of 3 pass |
 | Undocumented setup decisions | 0 at release gate |
 | Demonstrated release migration | 1 downstream fixture |

@@ -1,6 +1,7 @@
 {
   "cases": [
     { "name": "defaults are valid", "overrides": {}, "valid": true, "normalized": { "dotnet-version": "net10.0" } },
+    { "name": "retired .NET 8 target is rejected", "overrides": { "dotnet-version": "net8.0" }, "valid": false, "normalized": {} },
     { "name": "no data removes database", "overrides": { "data-provider": "none" }, "valid": true, "normalized": { "database-provider": "none" } },
     { "name": "messaging requires broker", "overrides": { "integration": "messaging" }, "valid": false, "normalized": {} },
     { "name": "messaging with broker is valid", "overrides": { "integration": "messaging", "message-broker": "rabbitmq" }, "valid": true, "normalized": {} },

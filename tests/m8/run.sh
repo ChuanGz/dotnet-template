@@ -5,7 +5,8 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 hive="$work/hive"
 dotnet new install "$root/template/content" --debug:custom-hive "$hive" >/dev/null
-dotnet new dotnet-service --debug:custom-hive "$hive" -n SampleService -o "$work/SampleService" --dotnet-version net10.0 >/dev/null
+dotnet new dotnet-service --debug:custom-hive "$hive" -n SampleService -o "$work/SampleService" >/dev/null
+grep -q '<TargetFramework>net10.0</TargetFramework>' "$work/SampleService/SampleService.csproj"
 dotnet restore "$work/SampleService/SampleService.csproj" >/dev/null
 dotnet build "$work/SampleService/SampleService.csproj" -c Release --no-restore --nologo >/dev/null
 test -f "$work/SampleService/Dockerfile"

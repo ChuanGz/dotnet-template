@@ -28,33 +28,24 @@ for symbol in ("Framework", "ApiStyle", "OpenApi", "ApiVersioning", "Authenticat
         assert [item["choice"] for item in actual["choices"]] == expected["values"], option
 PY
 
-frameworks=(net8.0)
-if dotnet --list-sdks | grep -q '^10\.'; then
-  frameworks+=(net10.0)
-else
-  echo "Skipping net10.0 build: .NET 10 SDK is not installed. CI validates both LTS targets."
-fi
+for style in controllers minimal none; do
+  output="$work/$style"
+  dotnet new dotnet-service --debug:custom-hive "$hive" -n Generated.Service -o "$output" \
+    --dotnet-version net10.0 --api-style "$style" --authentication none --authorization none --openapi false >/dev/null
+  dotnet build "$output/Generated.Service.csproj" --configuration Release --nologo >/dev/null
 
-for framework in "${frameworks[@]}"; do
-  for style in controllers minimal none; do
-    output="$work/$framework-$style"
-    dotnet new dotnet-service --debug:custom-hive "$hive" -n Generated.Service -o "$output" \
-      --dotnet-version "$framework" --api-style "$style" --authentication none --authorization none --openapi false >/dev/null
-    dotnet build "$output/Generated.Service.csproj" --configuration Release --nologo >/dev/null
-
-    if [[ "$style" == "controllers" && ! -f "$output/Controllers/ServiceController.cs" ]]; then exit 1; fi
-    if [[ "$style" == "minimal" && ! -f "$output/Endpoints/ServiceEndpoints.cs" ]]; then exit 1; fi
-    if [[ "$style" == "none" && ( -d "$output/Controllers" || -d "$output/Endpoints" ) ]]; then exit 1; fi
-    if grep -R -qE 'FrameworkTarget|ApiStyleToken|OpenApiToken|AuthModeToken|AuthorizationModeToken|ApiVersioningToken' "$output"; then
-      echo "unresolved template token in $output" >&2
-      exit 1
-    fi
-  done
+  if [[ "$style" == "controllers" && ! -f "$output/Controllers/ServiceController.cs" ]]; then exit 1; fi
+  if [[ "$style" == "minimal" && ! -f "$output/Endpoints/ServiceEndpoints.cs" ]]; then exit 1; fi
+  if [[ "$style" == "none" && ( -d "$output/Controllers" || -d "$output/Endpoints" ) ]]; then exit 1; fi
+  if grep -R -qE 'FrameworkTarget|ApiStyleToken|OpenApiToken|AuthModeToken|AuthorizationModeToken|ApiVersioningToken' "$output"; then
+    echo "unresolved template token in $output" >&2
+    exit 1
+  fi
 done
 
 secure="$work/secure"
 dotnet new dotnet-service --debug:custom-hive "$hive" -n Generated.SecureService -o "$secure" \
-  --dotnet-version net8.0 --api-style controllers --authentication jwt --authorization policy --openapi true >/dev/null
+  --dotnet-version net10.0 --api-style controllers --authentication jwt --authorization policy --openapi true >/dev/null
 
 grep -q 'Authorize(Policy = "service-access")' "$secure/Controllers/ServiceController.cs"
 grep -q 'Echo(\[FromBody\] EchoRequest request)' "$secure/Controllers/ServiceController.cs"
@@ -65,7 +56,7 @@ fi
 
 normalized="$work/normalized-security"
 dotnet new dotnet-service --debug:custom-hive "$hive" -n NormalizedSecurity -o "$normalized" \
-  --dotnet-version net8.0 --api-style minimal --authentication none --authorization policy --openapi false >/dev/null
+  --dotnet-version net10.0 --api-style minimal --authentication none --authorization policy --openapi false >/dev/null
 
 if grep -R -q 'RequireAuthorization' "$normalized"; then
   echo "authorization must be disabled when authentication is none" >&2

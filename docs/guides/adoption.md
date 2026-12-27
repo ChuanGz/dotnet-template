@@ -4,7 +4,7 @@ This how-to is for .NET developers evaluating, generating, verifying, and extend
 
 ## Install and generate
 
-Prerequisites are .NET 8 or 10 SDK and Docker when container output is selected.
+Prerequisites are the .NET 10 SDK and Docker when container output is selected.
 
 ```bash
 dotnet new install ./template/content
@@ -28,6 +28,8 @@ Run `dotnet format --verify-no-changes`, `dotnet build -c Release`, dependency v
 For containers, run as the configured non-root user and supply configuration at runtime. OpenTelemetry exports through OTLP; set `OTEL_EXPORTER_OTLP_ENDPOINT` and a stable `OTEL_SERVICE_NAME`. Missing collectors must not break request processing.
 
 ## Upgrade
+
+Projects targeting .NET 8 should follow the [.NET 10 migration steps](../governance/migration-strategy.md#migrate-from-net-8-to-net-10).
 
 Template upgrades do not overwrite generated projects. Compare the old and new generated output for the same option set, read `CHANGELOG.md`, apply contract migrations from the [migration strategy](../governance/migration-strategy.md), and run all delivery controls before merging. Pin the template/package version for reproducible generation.
 

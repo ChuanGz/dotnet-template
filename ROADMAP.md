@@ -27,7 +27,7 @@ flowchart TB
   M4["M4 · API Template Core"] --> E4["Controllers · Minimal APIs · authentication<br/>Validation · health · OpenAPI · generation builds"]
   M5["M5 · Data Template Core"] --> E5["EF Core · PostgreSQL · SQL Server · SQLite<br/>Migrations · transactions · provider smoke tests"]
   M6["M6 · Enterprise Capabilities"] --> E6["HTTP · messaging contracts · reliability options<br/>Jobs · caching · compatibility coverage"]
-  M7["M7 · Production Readiness"] --> E7[".NET 8 and 10 · CI · security scanning<br/>Containers · telemetry · runtime smoke tests"]
+  M7["M7 · Production Readiness"] --> E7[".NET 10 · CI · security scanning<br/>Containers · telemetry · runtime smoke tests"]
   M8["M8 · Documentation and Adoption"] --> E8["Getting started · options · architecture<br/>Operations · migration · deprecation guidance"]
 
   classDef milestone fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e;
